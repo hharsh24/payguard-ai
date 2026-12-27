@@ -1,0 +1,24 @@
+# PayGuard AI - CPU only. Works on Python 3.11 or newer, Windows and WSL Ubuntu.
+# Versions are pinned so a fresh install matches the environment the project was tested in.
+
+# Data
+numpy==2.3.5
+pandas==2.3.3
+pyarrow==22.0.0
+
+# Machine learning
+scikit-learn==1.7.2
+# xgboost-cpu is the official CPU-only build. You still write `import xgboost`.
+# Do not install it next to the regular `xgboost` package: both own the same folder.
+xgboost-cpu==3.1.3
+joblib==1.5.3
+
+# Graph analysis
+networkx==3.5
+
+# Dashboard
+streamlit==1.58.0
+plotly==6.5.2
+
+# Tests
+pytest==9.0.2

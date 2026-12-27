@@ -1,0 +1,24 @@
+[theme]
+base = "light"
+primaryColor = "#1757ac"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef2f7"
+textColor = "#14233a"
+borderColor = "#d5dde8"
+baseRadius = "small"
+
+[theme.sidebar]
+backgroundColor = "#10233f"
+secondaryBackgroundColor = "#1b3558"
+textColor = "#e6edf7"
+primaryColor = "#84b9f3"
+borderColor = "#1b3558"
+
+[server]
+# Only this computer can open the app. Remove this line to allow others on your network.
+address = "localhost"
+# The full PaySim CSV is about 470 MB.
+maxUploadSize = 600
+
+[browser]
+gatherUsageStats = false

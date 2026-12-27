@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Data and trained models: recreate them with `python run_pipeline.py`
+data/*
+!data/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+
+# Editors and local settings
+.idea/
+.vscode/
+.env
+.streamlit/secrets.toml
+.DS_Store
