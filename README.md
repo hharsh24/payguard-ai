@@ -96,8 +96,17 @@ If you look at just one number, make it PR-AUC. Fraud is rare, so random guessin
 0.01. The score also changes a bit with the data: over seven runs it was between 0.61 and 0.70.
 
 **And the AI agent?** I made a test of 40 questions, with the right answers worked out directly from the
-data. The fixed-rules assistant got 12 of 40, because it was only made to explain one open payment.
-Gemini hasn't taken the test yet, so there's no score for it here. You can run it yourself:
+data.
+
+| | Right answers |
+|---|---|
+| **Gemini agent** (`gemini-3.5-flash-lite`) | **39 of 40** |
+| Fixed-rules assistant | 12 of 40 |
+
+The rules one scores low because it was only made to explain one open payment. The agent's one mistake
+was a big one: asked if a risky payment is really fraud, it said "No" first, and only then that it
+can't know. This is one run with 40 questions, so another run could come out a bit different. You can
+try it yourself:
 
 ```bash
 python run_evaluation.py                  # the Gemini agent

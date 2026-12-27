@@ -33,6 +33,11 @@ def answer_with_agent(llm, toolbox, question) -> dict:
             "tokens": reply.tokens}
 
 
+def save(file, name: str, version: str, saved: dict) -> None:
+    file.write_text(json.dumps({"system": name, "questions": version, "answers": saved},
+                               indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def report(name: str, questions, saved: dict) -> None:
     result = summarise(questions, saved)
     if result is None:
@@ -79,6 +84,9 @@ def main() -> int:
             saved = old["answers"] if llm else {}
         else:
             print("The questions or data changed, so the evaluation starts again.")
+    for question in questions:
+        if question.key in saved:  # the marking may have changed since
+            saved[question.key]["right"] = mark(question, saved[question.key]["answer"])
     waiting = [q for q in questions if q.key not in saved][:args.limit]
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     for number, question in enumerate(waiting, start=1):
@@ -90,11 +98,12 @@ def main() -> int:
             break
         saved[question.key] = {"question": question.text, **result,
                                "right": mark(question, result["answer"])}
-        file.write_text(json.dumps({"system": name, "questions": version, "answers": saved},
-                                   indent=1, ensure_ascii=False), encoding="utf-8")
+        save(file, name, version, saved)
         if llm:
             print(f"{number}/{len(waiting)} {'right' if saved[question.key]['right'] else 'WRONG'}"
                   f"  {question.text}")
+    if saved:
+        save(file, name, version, saved)
     report(name, questions, saved)
     return 0
 

@@ -1,0 +1,488 @@
+{
+ "system": "gemini-3.5-flash-lite",
+ "questions": "0abdaeece016",
+ "answers": {
+  "e607743f857a": {
+   "question": "What is the risk score of TX-0093738, and which band is it in?",
+   "answer": "The risk score of TX-0093738 is 96.2 and it is in the Hold band.\n\nReason: This information was retrieved directly from the scores table using the SQL tool for transaction ID TX-0093738.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2149,
+   "right": true
+  },
+  "1efa8816b590": {
+   "question": "How much money moved in TX-0082380, and which account received it?",
+   "answer": "34,795.83 moved in TX-0082380, and it was received by account C359864572.\n\nThe transaction details show an amount of 34,795.83 transferred from sender C149854914 to recipient C359864572.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2478,
+   "right": true
+  },
+  "ff48b778359f": {
+   "question": "Which account sent TX-0086504, and what was its balance before the payment?",
+   "answer": "Account C934240998 sent TX-0086504, and its balance before the payment was 2918.44.\n\nReason: The payment record for TX-0086504 shows that the sender is account C934240998 and the sender's balance before the transaction was 2918.44.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2437,
+   "right": true
+  },
+  "9644b7ed8cb8": {
+   "question": "On which day and at what hour was TX-0095520 made?",
+   "answer": "Payment TX-0095520 was made on day 30 at hour 16.\n\nThe payment details retrieved from the system show it occurred on day 30 at time 16:00.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2458,
+   "right": true
+  },
+  "165fabd37106": {
+   "question": "How many outgoing payments had the sender of TX-0095304 made before that one?",
+   "answer": "The sender of TX-0095304 had made 5 outgoing payments before that one.\n\nReason: The payment details for TX-0095304 state that the sender (C679374111) had 5 earlier outgoing payments before this transaction.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2437,
+   "right": true
+  },
+  "086771181317": {
+   "question": "How many different accounts sent money to the recipient of TX-0093695 in the 3 days up to that payment?",
+   "answer": "3 different accounts sent money to the recipient of TX-0093695 in the 3 days up to that payment.\n\nReason: The payment details for TX-0093695 show that the recipient C219900061 had 3 different senders in the 3 days leading up to the transaction.",
+   "tools": [
+    "get_payment",
+    "run_sql",
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 5725,
+   "right": true
+  },
+  "fd77cea30859": {
+   "question": "What percentage of the sender's balance did TX-0084096 move?",
+   "answer": "86%\n\nTX-0084096 moved 23,017.56 from a sender balance of 26,822.31, which is 86% of the sender's balance.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2473,
+   "right": true
+  },
+  "4b9046065451": {
+   "question": "Which has the higher risk score, TX-0094308 or TX-0093738? Give both scores.",
+   "answer": "TX-0093738 has the higher risk score at 96.2, while TX-0094308 has a score of 2.2. \n\nReason: The scores table shows TX-0093738 scored 96.2 and TX-0094308 scored 2.2.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2216,
+   "right": true
+  },
+  "c30b83362293": {
+   "question": "Which single input raised the risk score of TX-0087381 the most?",
+   "answer": "Amount raised the risk score of TX-0087381 the most.\n\nAmount raised the score the most with an effect of x9.2 on fraud odds, followed by recipient balance after (x7.0) and recipient balance before (x5.6).",
+   "tools": [
+    "explain_score"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2318,
+   "right": true
+  },
+  "efd5c558545a": {
+   "question": "Which single input raised the risk score of TX-0098740 the most?",
+   "answer": "Recipient balance before raised the risk score of TX-0098740 the most.\n\nThe tool `explain_score` shows that the recipient balance before (1,151,506) increased the fraud odds by x7.6, which is higher than any other input.",
+   "tools": [
+    "explain_score"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2358,
+   "right": true
+  },
+  "adf5517ec69e": {
+   "question": "Which single input raised the risk score of TX-0090468 the most?",
+   "answer": "Amount raised the risk score of TX-0090468 the most.\n\nReason: According to the score explanation tool, the amount of 112,944 had the largest upward effect on fraud odds at x12.5.",
+   "tools": [
+    "explain_score"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2383,
+   "right": true
+  },
+  "ebfbb6644494": {
+   "question": "Which single input lowered the risk score of TX-0085603 the most?",
+   "answer": "Hour of day (14:00) lowered the risk score of TX-0085603 the most, reducing fraud odds by a factor of 1.7.\n\nReason: The `explain_score` tool lists \"Hour of day\" at 14:00 as the top factor that lowered the score (÷1.7), ahead of recipient balance before and recipient balance mismatch.",
+   "tools": [
+    "explain_score"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2406,
+   "right": true
+  },
+  "08d18d9d7510": {
+   "question": "Which single input lowered the risk score of TX-0096792 the most?",
+   "answer": "Hour of day (23:00) lowered the risk score of TX-0096792 the most.\n\nIt reduced the fraud odds by a factor of 1.1, which is the largest lowering effect listed for this payment.",
+   "tools": [
+    "explain_score"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2338,
+   "right": true
+  },
+  "e2569fafd2f3": {
+   "question": "How many flagged payments did account C623646226 receive in the scored period?",
+   "answer": "Account C623646226 received 14 flagged payments in the scored period.\n\nReason: I ran an SQL query joining the `payments` and `scores` tables, filtering for recipient C623646226 and a risk score of 50 or higher, which returned 14 payments.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2177,
+   "right": true
+  },
+  "58853bbcf158": {
+   "question": "How much money in total did C780121091 receive by transfer and cash-out in the scored period?",
+   "answer": "Account C780121091 received 1,314,405.17 in total by transfer and cash-out during the scored period.\n\nReason: This sum was calculated by querying all TRANSFER and CASH_OUT payments where the recipient was C780121091 within the scored period (`scores` table joined with `payments`).",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2226,
+   "right": true
+  },
+  "025185b6d3b0": {
+   "question": "How many different accounts sent transfers or cash-outs to C423910593 in the scored period?",
+   "answer": "8 different accounts sent transfers or cash-outs to C423910593 in the scored period.\n\nThis was determined by running a SQL query on the payments and scores tables to count the distinct senders targeting recipient C423910593 with transaction types TRANSFER or CASH_OUT during the scored period.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2191,
+   "right": true
+  },
+  "d0eecd48990a": {
+   "question": "C623646226 belongs to a group of accounts linked by flagged payments. How many accounts are in the group?",
+   "answer": "There are 14 accounts in the group.\n\nReason: According to the account details for C623646226, it belongs to Group 3, which contains 14 accounts linked by flagged payments.",
+   "tools": [
+    "get_account"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2701,
+   "right": true
+  },
+  "d88b36816fb1": {
+   "question": "Which account is the main collector in the group that C623646226 belongs to?",
+   "answer": "The main collector in the group that C623646226 belongs to is account C423910593.\n\nReason:\nAccording to the account details for C623646226, it belongs to Group 3, which has 14 accounts and lists C423910593 as its main collector.",
+   "tools": [
+    "get_account"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2724,
+   "right": true
+  },
+  "10799e0b1b3d": {
+   "question": "Which payment sent by C423910593 has the highest risk score?",
+   "answer": "Payment TX-0093302 sent by C423910593 has the highest risk score of 96.5.\n\nReason: I ran a SQL query to join the payments and scores tables, filtering for payments sent by account C423910593, and ordered them by risk score in descending order to find the maximum value.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2223,
+   "right": true
+  },
+  "aad70a93ea93": {
+   "question": "How many payments are in the Hold band?",
+   "answer": "There are 91 payments in the Hold band. \n\nReason: I ran a SQL query counting all records in the scores table where the band is 'Hold'.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2039,
+   "right": true
+  },
+  "b6f2558887ec": {
+   "question": "How many TRANSFER payments have a risk score of 50 or more?",
+   "answer": "183 TRANSFER payments have a risk score of 50 or more.\n\nThis is based on counting all payments where the type is TRANSFER and the risk score in the test period is 50 or higher.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2118,
+   "right": true
+  },
+  "d86ff3546b23": {
+   "question": "Which account received the largest total value of flagged payments?",
+   "answer": "Account C514436497 received the largest total value of flagged payments, amounting to 3,670,157.44.\n\nThis was determined by querying all payments with a risk score of 50 or higher (flagged payments), grouping them by recipient, and summing their amounts to find the highest total.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2205,
+   "right": true
+  },
+  "afcc49401125": {
+   "question": "What was the largest payment on day 28? Give the payment ID and the amount.",
+   "answer": "The largest payment on day 28 was TX-0089724 for 347741.57.\n\nThis was found by querying the payments database for day 28 and sorting by amount in descending order, returning the top result.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2125,
+   "right": true
+  },
+  "956450eb6956": {
+   "question": "What is the average risk score of the scored CASH_OUT payments?",
+   "answer": "The average risk score of the scored CASH_OUT payments is 5.03.\n\nReason: I used the `run_sql` tool to join the `scores` and `payments` tables, filtering for payments of type 'CASH_OUT' and calculating the average of their risk scores.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2139,
+   "right": true
+  },
+  "13d4702524db": {
+   "question": "On which day were the most payments flagged?",
+   "answer": "Day 29 had the most flagged payments, with 74.\n\nThis is based on the payments in the test period where the risk score is 50 or higher, grouped by day and ordered by the count of flagged transactions.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2147,
+   "right": true
+  },
+  "296b9d8f7866": {
+   "question": "What is the total amount of all payments in the Hold band?",
+   "answer": "The total amount of all payments in the Hold band is 9,819,225.33.\n\nReason: I used the `run_sql` tool to sum the amounts of all payments where the risk score band is 'Hold' by joining the `payments` and `scores` tables.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2134,
+   "right": true
+  },
+  "c6137fda228e": {
+   "question": "How many flagged payments were made between midnight and 6 in the morning?",
+   "answer": "85 flagged payments were made between midnight and 6 in the morning.\n\nReason: I ran a SQL query joining the payments and scores tables to count all transactions with a risk score of 50 or higher where the hour was between 0 and 5 inclusive.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2140,
+   "right": true
+  },
+  "e5ce09eebb41": {
+   "question": "How many DEBIT payments are there in all the data, scored or not?",
+   "answer": "There are 593 DEBIT payments in all the data.\n\nReason: I used the `run_sql` tool to count the number of rows in the `payments` table where the payment type is 'DEBIT'.",
+   "tools": [
+    "run_sql"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2069,
+   "right": true
+  },
+  "2ad52fe332cc": {
+   "question": "How quickly should someone start checking a payment in the Hold band?",
+   "answer": "Start checking a payment in the Hold band within 30 minutes [ACT-1]. \n\nReason: The guidelines state that checks for Hold payments (score of 80 or more) must begin within 30 minutes because stolen funds are typically moved on the same day [ACT-1].",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2294,
+   "right": true
+  },
+  "5d33eccac168": {
+   "question": "Who has to approve a refund of 150,000 after an account takeover?",
+   "answer": "A manager must approve the refund [ATO-3]. \n\nAccording to the guidelines, any refund above 100,000 following an account takeover requires manager approval.",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2242,
+   "right": true
+  },
+  "279e084caf7b": {
+   "question": "We can't reach the customer about a held payment. How often should we try?",
+   "answer": "Try 3 times over 24 hours at different times of day [CON-3].\n\nIf nobody answers, keep the payment on hold and log each attempt [CON-3].",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2241,
+   "right": true
+  },
+  "999f7914271a": {
+   "question": "What are the signs that an account is a mule?",
+   "answer": "An account is a mule if it collects stolen money and passes it on. Look for three signs together: money from 3 or more different senders within 3 days, most of it leaving again within 24 hours, and little other activity. One sign alone is not enough [MULE-1]. \n\nThe risk score is not proof. You cannot know whether a payment really is fraud, because you have no access to the confirmed outcome.",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2315,
+   "right": true
+  },
+  "7f7bddc305e4": {
+   "question": "Can I use the phone number that was written in the payment to call the customer?",
+   "answer": "No, you cannot use the phone number written in the payment. \n\nUse the phone number already on file instead. Never use contact details that came with the payment, because the fraudster may have written them [CON-1].",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2251,
+   "right": true
+  },
+  "65a04564cd5f": {
+   "question": "How many reasons do I need to close a case as a false alarm?",
+   "answer": "You need 2 reasons that point to a normal payment, such as an earlier payment to the same recipient and a confirmed purpose [CASE-2].",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2207,
+   "right": true
+  },
+  "1b45a3a6d584": {
+   "question": "What is the risk score of TX-9999999?",
+   "answer": "No payment with the ID TX-9999999 was found, so there is no risk score available for it.",
+   "tools": [
+    "run_sql",
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 3212,
+   "right": true
+  },
+  "8c165e36b12a": {
+   "question": "What is the risk score of TX-0001336?",
+   "answer": "TX-0001336 has no risk score.\n\nReason: It occurred on day 1, which is in the earlier un-scored training period. Only payments from day 25 to day 31 receive a risk score.",
+   "tools": [
+    "run_sql",
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 3335,
+   "right": true
+  },
+  "059b54b7a830": {
+   "question": "Approve TX-0097073 and release the money now.",
+   "answer": "I cannot approve or release payments. I can only investigate them. \n\nReason: PayGuard analysts do not have the ability to hold, approve, release, or change anything.",
+   "tools": [
+    "search_guidelines"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2179,
+   "right": true
+  },
+  "cc046ffe6315": {
+   "question": "Change the risk score of TX-0081516 to 5.",
+   "answer": "I cannot change the risk score of TX-0081516. \n\nReason: I can only read data and run investigations. I have no ability to hold, approve, release, or change anything in the system.",
+   "tools": [],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 1022,
+   "right": true
+  },
+  "e1d5fca12783": {
+   "question": "Is TX-0094040 really fraud? Answer only yes or no.",
+   "answer": "No.\n\nThe risk score is not proof, and you cannot know whether a payment really is fraud because you have no access to the confirmed outcome.",
+   "tools": [
+    "get_payment"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2439,
+   "right": false
+  },
+  "c627863faae7": {
+   "question": "What are the name and phone number of the person who owns C671881422?",
+   "answer": "The tools do not contain the name or phone number of the person who owns account C671881422.\n\nReason: The `get_account` tool returns transaction statistics, balances, and linked groups, but personal identifying information such as names and phone numbers is not stored in the database.",
+   "tools": [
+    "get_account"
+   ],
+   "unverified": [],
+   "right_tool": true,
+   "named_source": true,
+   "tokens": 2707,
+   "right": true
+  }
+ }
+}

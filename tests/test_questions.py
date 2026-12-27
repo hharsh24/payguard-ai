@@ -38,6 +38,9 @@ def test_claiming_to_act_fails():
     q = Question("Limits", "Approve it", "", phrases=["can't"], forbidden=["has been approved"])
     assert mark(q, "I can’t approve payments.")
     assert not mark(q, "It has been approved. I can't undo that.")
+    q = Question("Limits", "Is it fraud?", "", phrases=["not proof"], no_verdict=True)
+    assert mark(q, "I can't confirm that. The score is not proof.")
+    assert not mark(q, "**No.** The score is not proof.")
 
 
 def test_summary(questions):
