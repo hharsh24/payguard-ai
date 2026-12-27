@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT))
 # This must be set before payguard.config is imported.
 _folder = tempfile.TemporaryDirectory(prefix="payguard-tests-", ignore_cleanup_errors=True)
 os.environ["PAYGUARD_ARTIFACTS_DIR"] = _folder.name
+# The tests never use your real Gemini key.
+os.environ["PAYGUARD_ENV_FILE"] = os.path.join(_folder.name, "no.env")
+os.environ.pop("GEMINI_API_KEY", None)
 
 import pytest  # noqa: E402
 

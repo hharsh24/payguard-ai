@@ -8,6 +8,7 @@ page = st.navigation(
     {"PayGuard AI": [
         st.Page("views/overview.py", title="Overview", icon=":material/monitoring:", default=True),
         st.Page("views/investigate.py", title="Investigate", icon=":material/search:"),
+        st.Page("views/agent.py", title="Ask the agent", icon=":material/forum:"),
         st.Page("views/network.py", title="Network", icon=":material/hub:"),
         st.Page("views/score.py", title="Score a payment", icon=":material/speed:"),
         st.Page("views/performance.py", title="Model performance", icon=":material/insights:"),

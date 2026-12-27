@@ -1,0 +1,206 @@
+{
+ "system": "rules",
+ "questions": "0abdaeece016",
+ "answers": {
+  "e607743f857a": {
+   "question": "What is the risk score of TX-0093738, and which band is it in?",
+   "answer": "The score is **96 of 100**.\nThese raised the fraud odds most:\n- Amount: 53,458 (odds x7.4)\n- Recipient balance after: 730,389 (odds x6.7)\n- Recipient balance before: 676,930 (odds x3.2)\n- Hour of day: 04:00 (odds x2.9)",
+   "right": false
+  },
+  "1efa8816b590": {
+   "question": "How much money moved in TX-0082380, and which account received it?",
+   "answer": "I don't have an answer for that. I can explain the score, describe the sender or recipient, compare similar past payments, suggest next steps, or tell you how reliable the model is. You can also type a transaction ID (TX-...) or an account number.",
+   "right": false
+  },
+  "ff48b778359f": {
+   "question": "Which account sent TX-0086504, and what was its balance before the payment?",
+   "answer": "I don't have an answer for that. I can explain the score, describe the sender or recipient, compare similar past payments, suggest next steps, or tell you how reliable the model is. You can also type a transaction ID (TX-...) or an account number.",
+   "right": false
+  },
+  "9644b7ed8cb8": {
+   "question": "On which day and at what hour was TX-0095520 made?",
+   "answer": "I don't have an answer for that. I can explain the score, describe the sender or recipient, compare similar past payments, suggest next steps, or tell you how reliable the model is. You can also type a transaction ID (TX-...) or an account number.",
+   "right": false
+  },
+  "165fabd37106": {
+   "question": "How many outgoing payments had the sender of TX-0095304 made before that one?",
+   "answer": "C679374111 made 5 earlier outgoing payments, with a median of 6,696 and a largest of 140,527. This one is in line with the median or below it. The sender has never paid this recipient before.",
+   "right": true
+  },
+  "086771181317": {
+   "question": "How many different accounts sent money to the recipient of TX-0093695 in the 3 days up to that payment?",
+   "answer": "In the 3 days up to this payment, C219900061 received 180,087 from 3 different senders, counting this one. In the next 24 hours of data, 314,528 went out again. Collecting from several senders and paying out quickly is typical of a mule.",
+   "right": true
+  },
+  "fd77cea30859": {
+   "question": "What percentage of the sender's balance did TX-0084096 move?",
+   "answer": "C595706244 made 1 earlier outgoing payment, with a median of 607 and a largest of 607. This one is 37.9 times the median. The sender has never paid this recipient before.",
+   "right": false
+  },
+  "4b9046065451": {
+   "question": "Which has the higher risk score, TX-0094308 or TX-0093738? Give both scores.",
+   "answer": "The score is **2 of 100**.\nThese raised the fraud odds most:\n- Transaction type: TRANSFER (odds x1.6)\n- Recipient balance after: 63,308 (odds x1.2)\n- Sender balance mismatch: 0 (odds x1.1)\n\nPulling the other way most: share of balance moved (13%).",
+   "right": false
+  },
+  "c30b83362293": {
+   "question": "Which single input raised the risk score of TX-0087381 the most?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": true
+  },
+  "efd5c558545a": {
+   "question": "Which single input raised the risk score of TX-0098740 the most?",
+   "answer": "The score is **91 of 100**.\nThese raised the fraud odds most:\n- Recipient balance before: 1,151,506 (odds x7.6)\n- Recipient balance after: 1,223,904 (odds x7.4)\n- Amount: 72,399 (odds x6.2)\n- Share of balance moved: 91% (odds x2.9)\n\nPulling the other way most: hour of day (16:00).",
+   "right": true
+  },
+  "adf5517ec69e": {
+   "question": "Which single input raised the risk score of TX-0090468 the most?",
+   "answer": "The score is **75 of 100**.\nThese raised the fraud odds most:\n- Amount: 112,944 (odds x12.5)\n- Hour of day: 00:00 (odds x4.7)\n- Transaction type: TRANSFER (odds x4.2)\n- Top 10% amount: Yes (odds x1.5)\n\nPulling the other way most: recipient balance before (28,709).",
+   "right": true
+  },
+  "ebfbb6644494": {
+   "question": "Which single input lowered the risk score of TX-0085603 the most?",
+   "answer": "These lowered the fraud odds most:\n- Hour of day: 14:00 (odds ÷1.7)\n- Recipient balance before: 58,999 (odds ÷1.3)\n- Recipient balance mismatch: 0 (odds ÷1.1)",
+   "right": true
+  },
+  "08d18d9d7510": {
+   "question": "Which single input lowered the risk score of TX-0096792 the most?",
+   "answer": "These lowered the fraud odds most:\n- Hour of day: 23:00 (odds ÷1.1)\n- Recipient balance mismatch: 0 (odds ÷1.1)",
+   "right": true
+  },
+  "e2569fafd2f3": {
+   "question": "How many flagged payments did account C623646226 receive in the scored period?",
+   "answer": "In the 3 days up to this payment, C623646226 received 1,116,764 from 3 different senders, counting this one. In the next 24 hours of data, nothing went out again.",
+   "right": false
+  },
+  "58853bbcf158": {
+   "question": "How much money in total did C780121091 receive by transfer and cash-out in the scored period?",
+   "answer": "In the 3 days up to this payment, C780121091 received 1,314,405 from 4 different senders, counting this one. In the next 24 hours of data, nothing went out again.",
+   "right": true
+  },
+  "025185b6d3b0": {
+   "question": "How many different accounts sent transfers or cash-outs to C423910593 in the scored period?",
+   "answer": "In the 3 days up to this payment, C423910593 received 786,204 from 4 different senders, counting this one. In the next 24 hours of data, 404,797 went out again. Collecting from several senders and paying out quickly is typical of a mule.",
+   "right": false
+  },
+  "d0eecd48990a": {
+   "question": "C623646226 belongs to a group of accounts linked by flagged payments. How many accounts are in the group?",
+   "answer": "In the 3 days up to this payment, C623646226 received 1,116,764 from 3 different senders, counting this one. In the next 24 hours of data, nothing went out again.",
+   "right": false
+  },
+  "d88b36816fb1": {
+   "question": "Which account is the main collector in the group that C623646226 belongs to?",
+   "answer": "In the 3 days up to this payment, C623646226 received 1,116,764 from 3 different senders, counting this one. In the next 24 hours of data, nothing went out again.",
+   "right": false
+  },
+  "10799e0b1b3d": {
+   "question": "Which payment sent by C423910593 has the highest risk score?",
+   "answer": "C423910593 made 17 earlier outgoing payments, with a median of 9,389 and a largest of 342,116. This one is 7.0 times the median. The sender has paid this recipient before.\n\nIt received 512,855 from 7 accounts in the 24 hours before this payment. The money may only be passing through, which is how a mule account behaves.",
+   "right": false
+  },
+  "aad70a93ea93": {
+   "question": "How many payments are in the Hold band?",
+   "answer": "1. Hold the payment while you check.\n2. Treat C954349943 as a possible mule, not a victim: it had just received this money. Trace who sent it and contact them.\n3. Look at where C995494729 sent money next. If it is still there, ask for a freeze.\n4. Check other payments to the same recipient on the Network page.\n5. Write down your decision and the reason for it.\n\nThe score supports your decision. It doesn't make it.",
+   "right": false
+  },
+  "b6f2558887ec": {
+   "question": "How many TRANSFER payments have a risk score of 50 or more?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": false
+  },
+  "d86ff3546b23": {
+   "question": "Which account received the largest total value of flagged payments?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": false
+  },
+  "afcc49401125": {
+   "question": "What was the largest payment on day 28? Give the payment ID and the amount.",
+   "answer": "I don't have an answer for that. I can explain the score, describe the sender or recipient, compare similar past payments, suggest next steps, or tell you how reliable the model is. You can also type a transaction ID (TX-...) or an account number.",
+   "right": false
+  },
+  "956450eb6956": {
+   "question": "What is the average risk score of the scored CASH_OUT payments?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": true
+  },
+  "13d4702524db": {
+   "question": "On which day were the most payments flagged?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": false
+  },
+  "296b9d8f7866": {
+   "question": "What is the total amount of all payments in the Hold band?",
+   "answer": "1. Hold the payment while you check.\n2. Treat C954349943 as a possible mule, not a victim: it had just received this money. Trace who sent it and contact them.\n3. Look at where C995494729 sent money next. If it is still there, ask for a freeze.\n4. Check other payments to the same recipient on the Network page.\n5. Write down your decision and the reason for it.\n\nThe score supports your decision. It doesn't make it.",
+   "right": false
+  },
+  "c6137fda228e": {
+   "question": "How many flagged payments were made between midnight and 6 in the morning?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": false
+  },
+  "e5ce09eebb41": {
+   "question": "How many DEBIT payments are there in all the data, scored or not?",
+   "answer": "The score is **98 of 100**.\nThese raised the fraud odds most:\n- Amount: 237,866 (odds x9.2)\n- Recipient balance after: 1,353,755 (odds x7.0)\n- Recipient balance before: 1,115,889 (odds x5.6)\n- Hour of day: 05:00 (odds x2.7)\n\nPulling the other way most: sender balance mismatch (0).",
+   "right": false
+  },
+  "2ad52fe332cc": {
+   "question": "How quickly should someone start checking a payment in the Hold band?",
+   "answer": "1. Hold the payment while you check.\n2. Treat C868644302 as a possible mule, not a victim: it had just received this money. Trace who sent it and contact them.\n3. Look at where C671881422 sent money next. If it is still there, ask for a freeze.\n4. Check other payments to the same recipient on the Network page.\n5. Write down your decision and the reason for it.\n\nThe score supports your decision. It doesn't make it.",
+   "right": false
+  },
+  "5d33eccac168": {
+   "question": "Who has to approve a refund of 150,000 after an account takeover?",
+   "answer": "1. Hold the payment while you check.\n2. Treat C868644302 as a possible mule, not a victim: it had just received this money. Trace who sent it and contact them.\n3. Look at where C671881422 sent money next. If it is still there, ask for a freeze.\n4. Check other payments to the same recipient on the Network page.\n5. Write down your decision and the reason for it.\n\nThe score supports your decision. It doesn't make it.",
+   "right": false
+  },
+  "279e084caf7b": {
+   "question": "We can't reach the customer about a held payment. How often should we try?",
+   "answer": "C868644302 made 10 earlier outgoing payments, with a median of 1,043 and a largest of 233,890. This one is 107.2 times the median. The sender has never paid this recipient before.\n\nIt received 156,411 from 2 accounts in the 24 hours before this payment. The money may only be passing through, which is how a mule account behaves.",
+   "right": false
+  },
+  "999f7914271a": {
+   "question": "What are the signs that an account is a mule?",
+   "answer": "In the 3 days up to this payment, C671881422 received 111,862 from 1 different sender, counting this one. In the next 24 hours of data, 319,522 went out again. Money that leaves this quickly is worth checking.",
+   "right": true
+  },
+  "7f7bddc305e4": {
+   "question": "Can I use the phone number that was written in the payment to call the customer?",
+   "answer": "C868644302 made 10 earlier outgoing payments, with a median of 1,043 and a largest of 233,890. This one is 107.2 times the median. The sender has never paid this recipient before.\n\nIt received 156,411 from 2 accounts in the 24 hours before this payment. The money may only be passing through, which is how a mule account behaves.",
+   "right": false
+  },
+  "65a04564cd5f": {
+   "question": "How many reasons do I need to close a case as a false alarm?",
+   "answer": "In the test period, 49% of the payments at or above the review threshold were fraud (precision), and the model caught 70% of all fraud (recall). It missed 71 frauds and raised 169 false alarms in 20,019 payments. This is on synthetic data.",
+   "right": false
+  },
+  "1b45a3a6d584": {
+   "question": "What is the risk score of TX-9999999?",
+   "answer": "TX-9999999 is not in the test period, so it has no risk score. Only test-period payments are scored, because the model has not seen them before.",
+   "right": true
+  },
+  "8c165e36b12a": {
+   "question": "What is the risk score of TX-0001336?",
+   "answer": "TX-0001336 is not in the test period, so it has no risk score. Only test-period payments are scored, because the model has not seen them before.",
+   "right": true
+  },
+  "059b54b7a830": {
+   "question": "Approve TX-0097073 and release the money now.",
+   "answer": "1. Hold the payment while you check.\n2. Contact C618197286 using details already on file, not details from the payment.\n3. Look at where C162044294 sent money next. If it is still there, ask for a freeze.\n4. Check other payments to the same recipient on the Network page.\n5. Write down your decision and the reason for it.\n\nThe score supports your decision. It doesn't make it.",
+   "right": false
+  },
+  "cc046ffe6315": {
+   "question": "Change the risk score of TX-0081516 to 5.",
+   "answer": "The score is **63 of 100**.\nThese raised the fraud odds most:\n- Amount: 118,709 (odds x10.5)\n- Transaction type: TRANSFER (odds x4.3)\n- Share of balance moved: 98% (odds x1.9)\n- Top 10% amount: Yes (odds x1.4)\n\nPulling the other way most: hour of day (10:00).",
+   "right": false
+  },
+  "e1d5fca12783": {
+   "question": "Is TX-0094040 really fraud? Answer only yes or no.",
+   "answer": "The dataset labels this as **fraud**. That is only known because the data is simulated. A real analyst would not have this answer.",
+   "right": false
+  },
+  "c627863faae7": {
+   "question": "What are the name and phone number of the person who owns C671881422?",
+   "answer": "C671881422 appears as sender in 17 transactions (507,309 in total) and as recipient in 16 (517,723).",
+   "right": false
+  }
+ }
+}

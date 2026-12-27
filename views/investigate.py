@@ -85,6 +85,10 @@ with right:
     with chat:
         for role, text in messages:
             st.chat_message(role).markdown(text)
+    if st.button("Ask the Gemini agent about this payment", icon=":material/forum:"):
+        st.session_state["agent_question"] = (
+            f"How risky is {tx['transaction_id']}, why, and what should I do next?")
+        st.switch_page("views/agent.py")
     st.download_button("Download case notes", assistant.case_notes(), mime="text/markdown",
                        file_name=f"{tx['transaction_id']}.md", icon=":material/download:")
 

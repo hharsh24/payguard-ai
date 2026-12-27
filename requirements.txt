@@ -22,3 +22,6 @@ plotly==6.5.2
 
 # Tests
 pytest==9.0.2
+
+# Investigation agent (Google Gemini)
+google-genai==3.12.0

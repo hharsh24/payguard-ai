@@ -3,9 +3,11 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from payguard.agent import AgentAnswer, Lookup
 from payguard.config import ARTIFACTS_DIR, ROOT
+from payguard.llm import LimitReached
 
-PAGES = ["overview", "investigate", "network", "score", "performance", "data_training"]
+PAGES = ["overview", "investigate", "agent", "network", "score", "performance", "data_training"]
 
 
 def open_page(name: str) -> AppTest:
@@ -62,3 +64,47 @@ def test_app_without_a_model(bundle):
         assert not open_page("data_training").exception
     finally:
         hidden.rename(marker)
+
+
+def test_agent_page_without_a_key(bundle):
+    app = open_page("agent")
+    assert "needs a free Gemini key" in app.info[0].value
+    assert not app.chat_input
+
+
+def test_agent_page_answers(bundle, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    asked = []
+
+    def ask(self, question, on_lookup=None):
+        asked.append(question)
+        if len(asked) == 3:
+            raise LimitReached("The free limit is used up.")
+        lookup = Lookup("run_sql", {"query": "SELECT 1"}, {"columns": ["n"], "rows": [[91]]})
+        on_lookup(lookup)
+        return AgentAnswer("There are **91**.", [lookup], ["777"])
+
+    monkeypatch.setattr("payguard.agent.Agent.ask", ask)
+    app = open_page("agent")
+    app.button(key="example-0").click().run()
+    assert not app.exception
+    assert any("There are **91**." in m.value for m in app.markdown)
+    assert "777" in app.warning[0].value
+    app.chat_input[0].set_value("And how many in Review?").run()
+    assert not app.exception and asked[1] == "And how many in Review?"
+    # A failed question shows the reason and keeps the earlier answers.
+    app.chat_input[0].set_value("One more").run()
+    assert "used up" in app.error[0].value
+    assert sum("There are **91**." in m.value for m in app.markdown) == 2
+
+
+def test_question_from_an_open_case(bundle, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    asked = []
+    monkeypatch.setattr("payguard.agent.Agent.ask", lambda self, question, on_lookup=None:
+                        asked.append(question) or AgentAnswer("Fine."))
+    app = open_page("investigate")
+    button = next(b for b in app.button if "Gemini agent" in b.label)
+    button.click().run()
+    assert not app.exception
+    assert len(asked) == 1 and asked[0].startswith("How risky is TX-")

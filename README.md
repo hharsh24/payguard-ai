@@ -15,7 +15,8 @@ in the style of PaySim, so please don't read the results as how it would do at a
 
 - See which payments need attention first. Each one gets a risk score from 0 to 100.
 - Open a payment and see what made its score go up or down.
-- Ask a small assistant about it. It follows fixed rules, so it's not a chatbot like ChatGPT.
+- Ask a small assistant about it. It follows fixed rules, so it works without internet.
+- Ask an AI agent (Google Gemini) anything about the payments. It looks things up before it answers.
 - See which accounts are linked, and where the money is going.
 - Type in your own payment, or upload a CSV, and get a score.
 - Train the model again on new data.
@@ -26,7 +27,8 @@ Here's a group of accounts all sending money to the same place:
 
 ## Try it yourself
 
-You need Python 3.11 or newer. It runs on a normal laptop, with no GPU and no API key.
+You need Python 3.11 or newer. It runs on a normal laptop with no GPU. Only the AI agent needs
+an API key, and that one is free.
 
 First, get the code:
 
@@ -59,6 +61,21 @@ you only need it the first time.
 **On PyCharm?** Pick `C:\Users\<you>\venvs\payguard\Scripts\python.exe` as the interpreter, and start
 the app from the terminal. The Run button on `app.py` won't open it.
 
+## Turn on the AI agent (optional)
+
+1. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
+2. Copy `.env.example` and name the copy `.env`.
+3. Put your key after `GEMINI_API_KEY=` and save. Git ignores this file, so the key stays with you.
+
+Then open **Ask the agent** in the app, or ask from the terminal:
+
+```bash
+python ask_agent.py "Why is TX-0087381 risky?"
+```
+
+On the free plan, Google may use what you send to improve its products. That's fine for this
+synthetic data, but never do it with real customer data.
+
 ## So, how good is it?
 
 Decent, but not perfect. It learned from older payments and was then tested on 20,019 newer ones it
@@ -78,6 +95,15 @@ had never seen. 234 of those were fraud.
 If you look at just one number, make it PR-AUC. Fraud is rare, so random guessing would only get about
 0.01. The score also changes a bit with the data: over seven runs it was between 0.61 and 0.70.
 
+**And the AI agent?** I made a test of 40 questions, with the right answers worked out directly from the
+data. The fixed-rules assistant got 12 of 40, because it was only made to explain one open payment.
+Gemini hasn't taken the test yet, so there's no score for it here. You can run it yourself:
+
+```bash
+python run_evaluation.py                  # the Gemini agent
+python run_evaluation.py --system rules   # the fixed-rules assistant
+```
+
 ## How it works
 
 1. It makes 100,000 payments between accounts. About 1% are fraud, and they follow the same balance
@@ -87,10 +113,21 @@ If you look at just one number, make it PR-AUC. Fraud is rare, so random guessin
 4. SHAP shows what mattered most for each score.
 5. NetworkX links the accounts that share suspicious payments.
 
+The agent works like this:
+
+1. Gemini reads your question and picks a tool, like "get this payment" or "run this SQL query".
+2. The app runs the tool and sends the result back. Gemini can ask for more, or answer.
+3. For "what should I do" questions, it searches the short documents in `guidelines/` and names the
+   part it used. This is called RAG. The documents are examples, not real bank rules.
+4. The app then checks the answer. If it has an ID or a number (above 10) that was never looked up,
+   you get a warning.
+
+It can only read. It can't approve or change a payment, and it never sees which payments are fraud.
+
 If you're learning too, start with `run_pipeline.py`. It shows the whole flow in one place. The main
 code is in `payguard/` and the app pages are in `views/`.
 
-There are 51 tests as well. Run them with `python -m pytest`, using the Python from your environment.
+There are 74 tests as well. Run them with `python -m pytest`, using the Python from your environment.
 
 ## Want to try the PaySim file from Kaggle?
 
@@ -107,6 +144,7 @@ much higher scores there, because the balance columns almost give the answer awa
 
 - It looks at one payment at a time, so it doesn't know a customer's history.
 - It needs the balance after the payment, so it can't stop a payment before it happens.
+- The agent can still get things wrong, so check what it looked up before you trust it.
 - It's a learning project, so please don't use it on real people or real money.
 
 ## If you get stuck
@@ -117,6 +155,9 @@ much higher scores there, because the balance columns almost give the answer awa
 | `The filename or extension is too long` | Create the environment in a short path, like in the Windows steps |
 | Port 8501 is in use | Add `--server.port 8502` to the last command |
 | "No trained model yet" | Run `run_pipeline.py` first |
+| Google did not accept the Gemini key | Check the key in `.env`. A new key can take a minute to work |
+| Gemini is very busy | Wait a few minutes, or add `PAYGUARD_GEMINI_MODEL=gemini-3.5-flash-lite` to `.env` |
+| Today's free limit is used up | Try again tomorrow. The evaluation continues where it stopped |
 
 ## What I read
 
