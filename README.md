@@ -136,7 +136,7 @@ The code was newly written around those ideas, with help from Claude, an AI assi
 - **Added** the 0 to 100 risk score, linked accounts, case notes and CSV scoring.
 - **Left out** the LSTM model, because it read one payment's columns as if they were a time series.
 
-Neither project had a license file in December 2026, so ask the authors before you reuse this work.
+Neither project has a license file, so if you want to reuse their code, please ask them first.
 
 PaySim was created by E. A. Lopez-Rojas, A. Elmir and S. Axelsson ("PaySim: A financial mobile money
 simulator for fraud detection", EMSS 2016).
